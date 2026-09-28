@@ -1,89 +1,74 @@
 # Municipality Arabic App
 
-Arabic RTL municipality dashboard built with React and Vite.
+Arabic, right-to-left dashboard for a small or medium municipality to manage
+its citizens, households, properties and businesses. Local-first: runs in the
+browser and keeps data in `localStorage`, with backup and restore.
 
-The app is designed as a local-first internal tool for a small or medium municipality to manage:
+![Dashboard with sample data](docs/screenshot.jpg)
 
-- citizens
-- households
-- properties
-- businesses
-- reports
-- backup and restore
+## Features
 
-## What Improved
-
-This version now includes:
-
-- stronger form validation for citizens, households, properties, and businesses
-- duplicate checks for national ID, property plot number, and business license number
-- safer form behavior so invalid records do not close the modal
-- a dashboard data-quality section for missing and follow-up records
-- a clearer settings page for backup, restore, and quality checks
+- Registers for citizens, households, properties and businesses, linked to each other
+- Form validation with duplicate checks on national ID, property plot number and business license number
+- Invalid records keep the form open instead of losing input
+- Dashboard with key counts, activity feed and a data-quality section for missing or follow-up records
+- Reports view
+- Backup to file, restore from file, and one-click sample data from the settings page
+- Light and dark theme, full RTL layout
 
 ## Tech Stack
 
 - React 18
 - Vite 5
+- Plain CSS, no UI library
 
-## Run Locally
+## Getting Started
 
-1. Open a terminal in this folder:
+### Prerequisites
 
-```powershell
-cd C:\Users\Admin\Downloads\municipality_arabic_app\municipality_arabic_app
-```
+- Node.js 18 or later
 
-2. Install dependencies:
+### Install and run
 
-```powershell
+```bash
+git clone https://github.com/elias-khalil-eng/municipality-arabic-app.git
+cd municipality-arabic-app
 npm install
-```
-
-3. Start the development server:
-
-```powershell
 npm run dev
 ```
 
-4. Open the local URL shown in the terminal. In most cases it will be:
+Open http://localhost:5173. The app starts empty; load the sample data from
+the settings page to explore it.
 
-```text
-http://localhost:5173
-```
+### Production build
 
-## Build for Production
-
-```powershell
+```bash
 npm run build
+npm run preview
 ```
 
-The production files will be generated in `dist/`.
+Output goes to `dist/`.
 
 ## Project Structure
 
 ```text
 src/
-  components/
-  context/
-  data/
-  utils/
+  components/   One view per register, plus dashboard, reports and settings
+  context/      DataContext: state, validation, persistence
+  data/         Sample data and select options
+  utils/        Formatting helpers
   App.jsx
   main.jsx
   styles.css
 ```
 
-## Current Limits
+## Limits and Next Steps
 
-This is still a frontend-only app. It does not yet include:
+Frontend only for now: no login, backend API, real database, file uploads,
+audit log or PDF reports. Next step is moving the data layer from
+`localStorage` to a backend API with PostgreSQL, then adding authentication
+and roles.
 
-- user login and permissions
-- backend API
-- real database
-- file uploads
-- audit log
-- PDF report generation
+## License
 
-## Suggested Next Step
-
-Move the shared data logic from `localStorage` to a backend API with PostgreSQL, then add authentication and roles.
+[MIT](LICENSE)
